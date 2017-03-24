@@ -47,7 +47,7 @@ BODY
 
         [
             {
-                "numOrganizations": "3",
+                "numOrganizations": "1",
                 "organizations": [
                     {
                         "id": "cnn",
@@ -67,10 +67,26 @@ BODY
 
 GET http://newsr.me/api/countries/
 
-Example Response:
-200
-HEADERS
-Content-Type:application/json
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
 BODY
 
-<Insert example response here>
+        [
+            {
+                "numCountries": "1",
+                "countries": [
+                     {
+                        "id": "us",
+                        "sources": ["cnn", "endgadget", "polygon"],
+                        "articles": ["cnn1", "engadget1", "polygon1"],
+                        "name":"United States of America",
+                        "capital":"Washington, D.C.",
+                        "region":"Americas",
+                        "population":323947000,
+                        "flagUrl": "https://restcountries.eu/data/usa.svg"
+                    }
+                ]
+            }
+        ]
