@@ -3,9 +3,9 @@ organizations, and countries. Our API is documented with Apiary and will be
 implemented in future phases of the project. By then we hope to extend the 
 functionality of our API in order to allow users to query the data available.
 
-## Examples:
+## Examples
 
-To get all articles:
+### To get all articles:
 
 GET http://newsr.me/api/articles/
 
@@ -17,7 +17,7 @@ BODY
 
 <Insert example response here>
 
-To get all news organizations:
+### To get all news organizations:
 
 GET http://newsr.me/api/organizations/
 
@@ -29,7 +29,7 @@ BODY
 
 <Insert example response here>
 
-To get all countries:
+### To get all countries:
 
 GET http://newsr.me/api/countries/
 
