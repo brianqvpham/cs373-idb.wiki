@@ -1,1 +1,2 @@
-Welcome to the cs373-idb wiki!
+## Introduction
+With so many things happening all the time, it is sometimes hard to keep up. **Newsr.me** helps solve this problem by providing you with a place to get access to many of the top news sources that offer the latest news. No more switching between news sources to stay up-to-date because it is all in one place. 
