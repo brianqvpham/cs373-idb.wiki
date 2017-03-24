@@ -9,17 +9,31 @@ functionality of our API in order to allow users to query the data available.
 
 GET http://newsr.me/api/articles/
 
-Example Response:
-
-200
-
-HEADERS
-
-Content-Type:application/json
-
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
 BODY
 
-<Insert example response here>
+        [
+            {
+                "numArticles": "1",
+                "articles": [
+                    {
+                        "id": "cnn1",
+                        "source": "cnn",
+                        "country": "us",
+                        "author": "Pamela Brown, Evan Perez and Shimon Prokupecz, CNN",
+                        "title": "US Officials: Info suggests Trump associates may have coordinated with Russians",
+                        "description": "The FBI has information that indicates associates of President Donald Trump communicated with suspected Russian operatives to possibly coordinate the release of information damaging to Hillary Clinton's campaign, US officials told CNN.",
+                        "url": "http://us.cnn.com/2017/03/22/politics/us-officials-info-suggests-trump-associates-may-have-coordinated-with-russians/index.html",
+                        "imageUrl": "http://i2.cdn.cnn.com/cnnnext/dam/assets/170320125707-05-comey-hearing-0320-super-tease.jpg",
+                        "publishDate": "2017-03-23T00:40:04Z",
+                        "sourceID": "cnn"
+                    }
+                ]
+            }
+        ]
 
 ### To get all news organizations:
 
