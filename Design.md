@@ -3,7 +3,7 @@ organizations, and countries. Our API is documented with Apiary and will be
 implemented in future phases of the project. By then we hope to extend the 
 functionality of our API in order to allow users to query the data available.
 
-******Examples:******
+Examples:### 
 
 To get all articles:
 
