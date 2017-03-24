@@ -10,9 +10,13 @@ functionality of our API in order to allow users to query the data available.
 GET http://newsr.me/api/articles/
 
 Example Response:
+
 200
+
 HEADERS
+
 Content-Type:application/json
+
 BODY
 
 <Insert example response here>
