@@ -39,13 +39,29 @@ BODY
 
 GET http://newsr.me/api/organizations/
 
-Example Response:
-200
-HEADERS
-Content-Type:application/json
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
 BODY
 
-<Insert example response here>
+        [
+            {
+                "numOrganizations": "3",
+                "organizations": [
+                    {
+                        "id": "cnn",
+                        "country": "us",
+                        "articles": ["cnn1"],
+                        "name": "CNN",
+                        "description": "View the latest news and breaking news today for U.S., world, weather, entertainment, politics and health at CNN",
+                        "url": "http://us.cnn.com",
+                        "logoUrl": "http://i.newsapi.org/cnn-l.png",
+                        "countryID": "us"
+                    }
+                ]
+            }
+        ]
 
 ### To get all countries:
 
