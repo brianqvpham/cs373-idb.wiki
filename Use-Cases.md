@@ -1,4 +1,3 @@
-# Use Cases 
 These are some ways in which our website can come in handy in several day to day scenarios.
 
 #### If you would like to know what is happening in a specific country. 
