@@ -1,5 +1,5 @@
 # Use Cases 
-These are some ways in which our website can come to be used in day to day scenarios.
+These are some ways in which our website can come in handy in several day to day scenarios.
 
 #### If you would like to know what is happening in a specific country. 
 One of the models in our website gives you a list of countries with several attributes including its name, capital, region, population, and flag. If you select one of the countries, you will be taken to a page that gives you information about that country and some of the news articles that were retrieved from the restcountries.eu API. The articles displayed will be articles in which the country was mentioned. In order to do this, we parsed the content of the article and looked for the names of countries that we had information for and we were able to associate the two.
