@@ -177,3 +177,32 @@ BODY
                 ]
             }
         ]
+
+# Data
+Since we had to develop the API at the same time as someone else was working on getting the database populated, we needed a way to access the collected data without the database. Our solution for this was to save all of our collected data to a .pickle file and use that in the mean time. The problem with this is that once the database is ready, we would have to go re-write all of the API functions to access the database instead of the .pickle data. 
+
+To fix this, we implemented a `store` module that exports a common API no matter what the storage of the data is. So for example, to get an instance of an article you would do
+
+```python
+# some API file
+from store import store
+
+article = store.Article().get(1)
+```
+
+The functions that use this store object don't have to know anything about how the data is stored, which will allow us to swap out the .pickle storage for the database more easily. When it comes time to do this, our `store.py` file will change from
+
+```python
+import stores.pickle as pickle
+store = pickle
+```
+
+to
+
+```python
+import stores.pickle as pickle
+import stores.aws as aws
+store = aws
+```
+
+And, assuming the stores.aws module implements the same API as the pickle module, the API functions will work without any changes.
