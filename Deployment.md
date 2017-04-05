@@ -3,4 +3,5 @@
 3. `git pull` to get the latest version
 4. `ps aux | grep python` and find the process ID of the running python app. run `kill <id>` to kill it.
 5. `pip3 install -r requirements.txt` to install any new requirements
-6. `nohup python3 app/app.py &` to run the app again. CTRL+C to exit (app will keep running)
+6. `export IDB_DB_URI=<DBSTRING>`
+7. `nohup python3 app/app.py &` to run the app again. CTRL+C to exit (app will keep running)
