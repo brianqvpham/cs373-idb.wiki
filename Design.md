@@ -1,7 +1,36 @@
+# API
 We designed our API to allow users to easily access all data concerning articles, news 
-organizations, and countries. Our API is documented with Apiary and will be 
-implemented in future phases of the project. By then we hope to extend the 
-functionality of our API in order to allow users to query the data available.
+organizations, and countries. There are six endpoints for accessing the three resources, with each resource having one for accessing all of the instances of that resource, and one for accessing a single instance. 
+
+So for example, if you requested `/articles/1`, you would get something like this.
+
+```
+{
+  "id": "1",
+  "title": "how to knit",
+  "description": "learn how to knit",
+  "source": { "id": "1" }
+  "countries": [ {"id": "1"} ]
+}
+```
+
+All of the resource endpoints also have a `expand` query parameter, that allows a user to ask for more information about the relationships that resource has. So if you for example requested `/articles/1?expand=source`, you would get something like
+
+```
+{
+  "id": "1",
+  "title": "how to knit",
+  "description": "learn how to knit",
+  "source": { 
+    "id": "1",
+    "name": "Knitting Magazine",
+    "description": "All things knitting"
+  },
+  "countries": [ {"id": "1"} ]
+}
+```
+
+With the `source` field filled out with more information than just the source's ID. This allows to user to not have to wait around for more information than is necessary to transmit. So in the context of this project, the `/articles` page only needs to know the basic information about each article, its title, description, etc. It doesn't need to display anything about the source that article is from, or the country's it covers. This page could just use `/api/articles`. On the other hand, the `/articles/<id>` page _does_ need to know about the relationships the article has, so its query will look like `/articles/<id>?expand=source&expand=countries`. If all requests were already expanded, they would take a lot longer.
 
 ## Examples
 
