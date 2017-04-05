@@ -25,6 +25,7 @@ Since it’s not recommended to run Flask directly on Port 80, the AWS instance 
 
 
 **Models**
+
 The models are defined using SQLAlchemy. Each of the three models has either a many-to-many or many-to-one relationship with the other two models. To keep the models de-coupled from the Flask application, the models are imported by the main application module and initialized for that instance of the app.
 
 
