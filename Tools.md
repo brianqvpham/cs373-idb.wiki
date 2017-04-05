@@ -31,8 +31,11 @@ The models are defined using SQLAlchemy. Each of the three models has either a m
 
 **Getting the article data**
 
-In order to get information on the countries, we used an API called restcountries.eu. This API makes information on countries easily accessible. To get the articles, we were able to use newsapi.org which is the API for google news. It contains many sources and it can determine what the top news articles are at any particular moment. We also used this api because it not only contained the articles, but it also offered a wide range of information on the news sources and it was available to us in one place. To pull the data concerning articles, we used the urllib Python library in order to make HTML requests to the API. Then to store the retrieved data, we used Python’s pickle library to store the data in pickle files.
+To get the articles, we were able to use newsapi.org which is the API for google news. It contains many sources and it can determine what the top news articles are at any particular moment. We also used this api because it not only contained the articles, but it also offered a wide range of information on the news sources and it was available to us in one place. To pull the data concerning articles, we used the urllib Python library in order to make HTML requests to the API. Then to store the retrieved data, we used Python’s pickle library to store the data in pickle files.
 
+**Getting the organization data**
+
+In order to get the news organizations, we used the Google News API news.api.org. More specifically, we made a GET request to the url: https://newsapi.org/v1/sources. This returns a JSON object containing all news sources available on Google News. We had to pull data concerning the new organizations first, because pulling data for the articles required the user to specify a particular source in the GET request. Additionally we needed to correct the 'country' field in the returned JSON object, because the JSON object returned represents countries in their ISO 3166-1 code. Correcting this now will save us time in the future. In order to make the GET requests to the API, we used the urllib Python library. After pulling the data and obtaining a JSON object, we store the data in a pickle file for later use in populating the database.
 
 **Getting the country data**
 
