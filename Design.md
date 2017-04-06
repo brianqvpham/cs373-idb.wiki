@@ -278,7 +278,7 @@ store = aws
 And, assuming the stores.aws module implements the same API as the pickle module, the API functions will work without any changes.
 
 ### DB Models
-The models are defined using SQLAlchemy. For each model, there are two different serialization schemas using `marshmallow`, a python serialization library. So for example the Organization model...
+The models are defined using SQLAlchemy. We defined models for all three of our pillars, therefore creating a table for each pillar. Additionally, we added an association table for our many to many relationship between the Articles pillar and the Countries pillar. For each model, there are two different serialization schemas using `marshmallow`, a python serialization library. So for example the Organization model...
 
 ```python
 class Organization(db.Model):
