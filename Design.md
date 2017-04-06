@@ -188,3 +188,57 @@ store = aws
 ```
 
 And, assuming the stores.aws module implements the same API as the pickle module, the API functions will work without any changes.
+
+### DB Models
+The models are defined using SQLAlchemy. For each model, there are two different serialization schemas using `marshmallow`, a python serialization library. So for example the Organization model...
+
+```python
+class Organization(db.Model):
+    """
+    News organization model
+
+    name Name of the organization
+    description Description of the organization
+    url Url to the organization's website
+    logoUrl Url to the organization's logo
+    articles List of articles belonging to this organization
+    country Country this organization normally reports on
+    """
+    __tablename__ = 'organization'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String)
+    description = db.Column(db.String)
+    url = db.Column(db.String)
+    logoUrl = db.Column(db.String)
+
+    articles = db.relationship('Article', back_populates='organization')
+    country_id = db.Column(db.Integer, db.ForeignKey('country.id'))
+    country = db.relationship('Country', back_populates='organizations')
+```
+
+has these two schemas.
+
+```python
+class OrganizationSchemaNested(ma.Schema):
+    #articles = fields.Nested('ArticleSchema', many=True, only=('id', 'title'))
+    country = fields.Nested('CountrySchema', only=('id', 'name'))
+    class Meta:
+        fields = ('id', 'name', 'description', 'url', 'logoUrl', 'country')
+
+class OrganizationSchema(ma.Schema):
+    class Meta:
+        fields = ('id', 'name', 'description', 'url', 'logoUrl')
+```
+
+The `OrganizationSchemaNested` schema is used for serializing a single instance of an Organization, including information about its articles and country. The `OrganizationSchema` is used for serializing a list of Organizations, where also serializing the articles and country information would seriously hurt the performance. Each of the three models has similar schemas for serialization.
+
+The DB data store determines which one to use depending on if an ID was supplied or not.
+```python
+class OrganizationStore(DBStore):
+    def get(self, id=None, **args):
+        if(id):
+            schema = OrganizationSchemaNested
+        else:
+            schema = OrganizationSchema
+        return super().get(Organization, schema, id, **args)
+```
