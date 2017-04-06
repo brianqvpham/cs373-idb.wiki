@@ -233,6 +233,21 @@ BODY
         "flagUrl": "https://restcountries.eu/data/and.svg"
     }
 
+### To run the unit tests and get the results:
+
+GET http://newsr.me/api/tests/
+
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
+BODY
+
+    {
+        "test_results": "............... ------------------------------------------------------------------
+        ---- Ran 15 tests in 0.082s OK"
+    }
+
 # Data
 Since we had to develop the API at the same time as someone else was working on getting the database populated, we needed a way to access the collected data without the database. Our solution for this was to save all of our collected data to a .pickle file and use that in the mean time. The problem with this is that once the database is ready, we would have to go re-write all of the API functions to access the database instead of the .pickle data. 
 
