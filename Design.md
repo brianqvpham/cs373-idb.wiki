@@ -132,6 +132,36 @@ BODY
             }
         ]
 
+### To get a specific news organization:
+
+GET http://newsr.me/api/organizations/{org_id}
+
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
+BODY
+
+    {
+            
+        "id": "cnn",
+        "country": {
+            "id": "sldk83"
+        },
+        "articles": [
+            {
+                "id": "49s9xk3"
+            }
+        ],
+        "name": "CNN",
+        "description": "View the latest news and breaking news today for U.S., world, weather, entertainment,
+                        politics and health at CNN",
+        "url": "http://us.cnn.com",
+        "logoUrl": "http://i.newsapi.org/cnn-l.png"
+            
+    }
+
+
 ### To get all countries:
 
 GET http://newsr.me/api/countries/
