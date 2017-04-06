@@ -68,6 +68,24 @@ BODY
             }
         ]
 
+### To get a specific article:
+
+GET http://newsr.me/api/articles/{article_id}
+
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
+BODY
+
+    {
+      "id": "1",
+      "title": "how to knit",
+      "description": "learn how to knit",
+      "source": { "id": "1" }
+      "countries": [ {"id": "1"} ]
+    }
+
 ### To get all news organizations:
 
 GET http://newsr.me/api/organizations/
