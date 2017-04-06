@@ -41,3 +41,5 @@ In order to get the news organizations, we used the Google News API news.api.org
 
 To get the countries that are mentioned in the article, we parsed through the description and looked for instances where a country name appeared, referencing the list of countries that we retrieved from the restcountries API. To pull the data concerning articles, we used the urllib Python library in order to make HTML requests to the API. Then to store the retrieved data, we used Python’s pickle library to store the data in pickle files.
 
+[** Marshmallow **](https://marshmallow.readthedocs.io/en/latest/)
+Since SQLAlchemy models aren't JSON serializable, we had to use a 3rd party library called Marshmallow to do that. We defined different serialization schemas for each model that translate the SQLAlchemy model into JSON for the API to return.
