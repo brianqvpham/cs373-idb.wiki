@@ -85,3 +85,12 @@ class OrganizationSchema(ma.Schema):
 The `OrganizationSchemaNested` schema is used for serializing a single instance of an Organization, including information about its articles and country. The `OrganizationSchema` is used for serializing a list of Organizations, where also serializing the articles and country information would seriously hurt the performance. Each of the three models has similar schemas for serialization.
 
 The DB data store determines which one to use depending on if an ID was supplied or not.
+```python
+class OrganizationStore(DBStore):
+    def get(self, id=None, **args):
+        if(id):
+            schema = OrganizationSchemaNested
+        else:
+            schema = OrganizationSchema
+        return super().get(Organization, schema, id, **args)
+```
