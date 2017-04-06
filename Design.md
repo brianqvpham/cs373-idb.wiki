@@ -208,6 +208,31 @@ BODY
             }
         ]
 
+### To get a specific country:
+
+GET http://newsr.me/api/countries/{country_id}
+
+Example Response:  
+200  
+HEADERS  
+Content-Type:application/json  
+BODY
+
+    {
+        "id": "an",
+        "sources": [
+            {
+                "id": "4sx49"
+            }
+        ],
+        "articles": [],
+        "name":"Andorra",
+        "capital":"Andorra la Vella",
+        "region":"Europe",
+        "population": 78014,
+        "flagUrl": "https://restcountries.eu/data/and.svg"
+    }
+
 # Data
 Since we had to develop the API at the same time as someone else was working on getting the database populated, we needed a way to access the collected data without the database. Our solution for this was to save all of our collected data to a .pickle file and use that in the mean time. The problem with this is that once the database is ready, we would have to go re-write all of the API functions to access the database instead of the .pickle data. 
 
