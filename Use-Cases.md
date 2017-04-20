@@ -14,3 +14,6 @@ You are waiting for the West campus bus outside by the PCL and have a few minute
 
 #### If a student needs to do current events related project.
 You are a student in a history class in high school. Your teacher requires you to bring a current event article from a reliable news source. Our model accumulates all the trending and top stories from various reliable sources all in one website. You can browse through the various stories all in one place and when you have chosen a particular article there is a link for the original article/website for citation purposes. In this use case the particular useful thing is that you may narrow down to current event by searching a particular news sources, country or just look through all the articles in the database at the moment.
+
+#### If you want to find a specific article.
+You hear about a particular story for which you want to find articles for. Our model allows you to search specific articles, countries, or news source on the home page. In the situation where the news is not widely talked about, you can easily search for it using the search bar on the home page. 
