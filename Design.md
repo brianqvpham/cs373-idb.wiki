@@ -330,3 +330,56 @@ class OrganizationStore(DBStore):
             schema = OrganizationSchema
         return super().get(Organization, schema, id, **args)
 ```
+
+# Search
+To access search from the web view, you can navigate to `/?query=word1+word2`, where word1 and word2 are words you want to query for. Your results will be displayed for each model with the AND results coming first, and then the OR results. 
+
+To access search results from the api, go to `/api/search?query=word1+word2`. This will then return JSON in the form of
+
+```json
+
+        {
+            "and": {
+                "articles": [...articles that matched all query words],
+                "countries": [...countries],
+                "organizations": [...organizations]
+            },
+            "or": {
+                "articles": [...articles that matched 1+ query words],
+                "countries": [...countries],
+                "organizations": [...organizations]
+            }
+        }
+```
+
+The search is done by defining a `search` method in the base class of our data store.
+
+```python
+    def search(self, Model, schema, andf, orf):
+        ands = schema.dump(Model.query.filter(andf).limit(10).all()).data
+        andIds = [x["id"] for x in ands]
+        ors = schema.dump(Model.query.filter(orf).limit(10).all()).data
+        ors = [x for x in ors if x["id"] not in andIds]
+        return {
+            "and": ands,
+            "or": ors
+        }
+```
+
+This method takes a Model, an encoding schema, and AND and OR filters to apply to the model. It will then query for the data, and remove any duplicates from the OR results that already appear in the AND results. Each model store then overloads this method, calling the super() method with correct parameters and filter functions. For example, the ArticleStore search method
+
+```python
+    def search(self, words):
+        andf = or_(
+                    and_((*[Article.title.ilike('%{}%'.format(x)) for x in words])),
+                    and_((*[Article.description.ilike('%{}%'.format(x)) for x in words])),
+                )
+
+        orf = or_(
+                    (*[Article.title.ilike('%{}%'.format(x)) for x in words]),
+                    (*[Article.description.ilike('%{}%'.format(x)) for x in words]),
+                )
+        return super().search(Article, ArticleSchema(many=True), andf, orf)
+```
+
+Those filter functions say to select any Article's where either the title or description match the query words (using ilike instead of like for case insensitivity).
