@@ -17,3 +17,6 @@ You are a student in a history class in high school. Your teacher requires you t
 
 #### If you want to find a specific article.
 You hear about a particular story for which you want to find articles for. Our model allows you to search specific articles, countries, or news source on the home page. In the situation where the news is not widely talked about, you can easily search for it using the search bar on the home page. 
+
+#### If you are looking for the perfect video game to give to someone you care about
+We used another groups API in order to get information on various video games. The user will make two selections. One selection of for theme, and the other is for rating. Depending on the person who this game is for, you may decide that they would love a mystery game or a shooting game. The rating helps to narrow down choices since it quickly lets you know how much violence is in the game and if a child will be able to play it. Once the selection is done, a table with all the games that fit the criteria is displayed, letting you know what games would be perfect for that person.
